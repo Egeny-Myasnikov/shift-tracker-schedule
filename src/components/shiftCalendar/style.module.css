@@ -1,0 +1,98 @@
+/* ShiftCalendar.module.css */
+.card {
+	padding: 16px;
+	border-radius: 16px;
+	background: var(--card-bg, #fff);
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.navBtn {
+	border: none;
+	background: none;
+	font-size: 24px;
+	cursor: pointer;
+	padding: 4px 10px;
+	color: inherit;
+}
+
+.month {
+	font-size: 18px;
+	margin: 0;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 4px;
+}
+
+.weekday {
+	text-align: center;
+	font-size: 12px;
+	opacity: 0.6;
+	padding-bottom: 4px;
+}
+
+.cell {
+	aspect-ratio: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	font-size: 14px;
+}
+
+.cellEmpty {
+	visibility: hidden;
+}
+
+.cellDay {
+	background: rgba(255, 215, 0, 0.25);
+}
+.cellNight {
+	background: rgba(70, 130, 180, 0.25);
+}
+.cellOff {
+	background: rgba(14, 186, 4, 0.18);
+}
+
+.muted {
+	opacity: 0.35;
+}
+
+.today {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+	font-weight: 700;
+}
+
+.legend {
+	display: flex;
+	gap: 16px;
+	margin-top: 12px;
+	font-size: 13px;
+}
+
+.dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	margin-right: 6px;
+}
+
+.dotDay {
+	background: #ffd700;
+}
+.dotNight {
+	background: #4682b4;
+}
+.dotOff {
+	background: #0eba04;
+}

@@ -1,0 +1,12 @@
+.shiftOff {
+	background-color: rgba(0, 255, 0, 0.1);
+	color: #0f0;
+}
+.shiftNight {
+	background-color: rgba(255, 255, 0, 0.1);
+	color: #ffff00;
+}
+.shiftDay {
+	background-color: rgba(0, 0, 255, 0.1);
+	color: #0000ff;
+}

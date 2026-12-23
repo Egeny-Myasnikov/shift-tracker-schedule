@@ -1,0 +1,39 @@
+.shifts {
+	margin-top: 50px;
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 30px;
+}
+
+.shiftCard {
+	min-width: 200px;
+	min-height: 200px;
+	flex: 1;
+	border-radius: 10px;
+	border: 4px solid var(--accent-border);
+	/* background-color: var(--bg); */
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	&:first-child {
+		min-width: calc(100% - 30px);
+		flex: 3;
+	}
+}
+
+.cardTitle {
+	border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+	padding: 10px;
+	padding-top: 0;
+}
+.cardContent {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.cardText {
+	font-size: 2rem;
+	text-transform: uppercase;
+}
