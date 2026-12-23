@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 // https://vite.dev/config/
 export default defineConfig({
 	base: '/shift-tracker-schedule/',
+
 	plugins: [
 		react(),
 		VitePWA({
@@ -16,10 +17,11 @@ export default defineConfig({
 				short_name: 'Смены',
 				description: 'Календарь смен и таймер до конца рабочего дня',
 				lang: 'ru',
-				start_url: '/',
+				start_url: '/shift-tracker-schedule/',
+				scope: '/shift-tracker-schedule/',
 				display: 'standalone',
-				background_color: '#121417',
-				theme_color: '#121417',
+				background_color: '#16171d',
+				theme_color: '#16171d',
 				icons: [
 					{
 						src: 'icon-192.png',
