@@ -103,12 +103,19 @@ export function getCurrentPeriod(now: Date): { type: ShiftType; end: Date } {
 	return { type: 'off', end: now }
 }
 
-export function formatRemaining(ms: number): string {
+export function formatRemaining(ms: number): {
+	d?: number
+	h: number
+	m: number
+	s?: number
+} {
 	const total = Math.max(0, Math.floor(ms / 1000))
 	const d = Math.floor(total / 86_400)
 	const h = Math.floor((total % 86_400) / 3600)
 	const m = Math.floor((total % 3600) / 60)
-	// const s = total % 60
-	if (d > 0) return `${d} д ${h} ч ${m} мин`
-	return `${h} ч ${m} мин`
+	const s = total % 60
+	// if (d > 0) return `${d} д ${h} ч ${m} мин`
+	if (d > 0) return { d, h, m, s }
+	// return `${h} ч ${m} мин ${s} сек`
+	return { h, m, s }
 }

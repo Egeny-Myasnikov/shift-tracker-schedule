@@ -1,40 +1,34 @@
 import { useMemo } from 'react'
-import { getMonthlyStats, SHIFT_COLORS } from '../../schedule'
+import { getMonthlyStats } from '../../schedule'
+import { Card } from '../card/Card'
 import s from './style.module.css'
-
 export const ShiftStatistics = ({ today }: { today: Date }) => {
 	const { dayCount, nightCount, offCount } = useMemo(
 		() => getMonthlyStats(today),
 		[today],
 	)
+
 	return (
-		<article className={`shiftCard ${s.shiftStatistics}`}>
-			<h2 className='cardTitle'>Статистика (месяц)</h2>
-			<div className='cardContent'>
-				<div
-					style={{
-						display: 'grid',
-						gridTemplateColumns: '1fr 1fr 1fr',
-						gap: '8px',
-					}}
-				>
-					<div style={{ textAlign: 'center' }}>
-						<div style={{ color: SHIFT_COLORS.day }}>&#9679;</div>
-						<strong>{dayCount}</strong>
-						<div>Дней</div>
-					</div>
-					<div style={{ textAlign: 'center' }}>
-						<div style={{ color: SHIFT_COLORS.night }}>&#9679;</div>
-						<strong>{nightCount}</strong>
-						<div>Ночей</div>
-					</div>
-					<div style={{ textAlign: 'center' }}>
-						<div style={{ color: SHIFT_COLORS.off }}>&#9679;</div>
-						<strong>{offCount}</strong>
-						<div>Выходных</div>
-					</div>
+		<Card
+			title={`Статистика за ${today.toLocaleDateString('ru-RU', { month: 'long' }).toUpperCase()}`}
+		>
+			<div className={s.stats}>
+				<div className={s.statsCard}>
+					<span className={`${s.dot} ${s.dotDay}`}></span>
+					<strong>{dayCount}</strong>
+					<span>Дней</span>
+				</div>
+				<div className={s.statsCard}>
+					<span className={`${s.dot} ${s.dotNight}`}></span>
+					<strong>{nightCount}</strong>
+					<span>Ночей</span>
+				</div>
+				<div className={s.statsCard}>
+					<span className={`${s.dot} ${s.dotOff}`}></span>
+					<strong>{offCount}</strong>
+					<span>Выходных</span>
 				</div>
 			</div>
-		</article>
+		</Card>
 	)
 }

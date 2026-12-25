@@ -1,5 +1,5 @@
 :root {
-	--text: #6b6375;
+	/* --text: #6b6375;
 	--text-h: #08060d;
 	--bg: #fff;
 	--border: #e5e4e7;
@@ -9,7 +9,37 @@
 	--accent-border: rgba(170, 59, 255, 0.5);
 	--social-bg: rgba(244, 243, 236, 0.5);
 	--shadow:
-		rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+		rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px; */
+
+	/* ------------ */
+	/* фон и поверхности */
+	--bg: #f4f5fa;
+	--surface: #ffffff;
+	--surface-hover: #f0f1f7;
+	--border: #e2e5ef;
+
+	/* текст */
+	--text: #1d2130;
+	--text-muted: #6b7186;
+
+	/* акцент — teal чуть темнее, чтобы читался на белом */
+	--accent: #0d9488;
+	--accent-dim: rgba(13, 148, 136, 0.12);
+
+	/* смены — приглушённые версии тех же цветов */
+	--shift-day: #d97706;
+	--shift-night: #4f46e5;
+	--shift-off: #0d9488;
+
+	/* заливки ячеек */
+	--cell-day-bg: rgba(245, 158, 11, 0.14);
+	--cell-night-bg: rgba(99, 102, 241, 0.12);
+	--cell-off-bg: rgba(20, 184, 166, 0.14);
+	--cell-day-text: #b45309;
+	--cell-night-text: #4338ca;
+	--cell-off-text: #0f766e;
+
+	/* ------------ */
 
 	--sans: system-ui, 'Segoe UI', Roboto, sans-serif;
 	--heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -24,6 +54,7 @@
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	--transition: 0.4s;
 
 	@media (max-width: 1024px) {
 		font-size: 16px;
@@ -32,7 +63,7 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--text: #9ca3af;
+		/* --text: #9ca3af;
 		--text-h: #f3f4f6;
 		--bg: #16171d;
 		--border: #2e303a;
@@ -42,11 +73,36 @@
 		--accent-border: rgba(192, 132, 252, 0.5);
 		--social-bg: rgba(47, 48, 58, 0.5);
 		--shadow:
-			rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-	}
+			rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px; */
 
-	#social .button-icon {
-		filter: invert(1) brightness(2);
+		/* ----------- */
+		/* фон и поверхности */
+		--bg: #0f1117;
+		--surface: #1a1d29;
+		--surface-hover: #232736;
+		--border: #2a2e3f;
+
+		/* текст */
+		--text: #f1f2f6;
+		--text-muted: #8b90a3;
+
+		/* акцент */
+		--accent: #14b8a6;
+		--accent-dim: rgba(20, 184, 166, 0.15);
+
+		/* смены */
+		--shift-day: #f59e0b;
+		--shift-night: #6366f1;
+		--shift-off: #14b8a6;
+
+		/* заливки ячеек календаря */
+		--cell-day-bg: rgba(245, 158, 11, 0.18);
+		--cell-night-bg: rgba(99, 102, 241, 0.18);
+		--cell-off-bg: rgba(20, 184, 166, 0.18);
+		--cell-day-text: #fbbf24;
+		--cell-night-text: #a5b4fc;
+		--cell-off-text: #5eead4;
+		/* ------------- */
 	}
 }
 
@@ -59,6 +115,10 @@
 	display: flex;
 	flex-direction: column;
 	box-sizing: border-box;
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
 }
 
 body {
@@ -69,7 +129,7 @@ h1,
 h2 {
 	font-family: var(--heading);
 	font-weight: 500;
-	color: var(--text-h);
+	color: var(--text);
 }
 
 h1 {
@@ -94,21 +154,37 @@ p {
 	margin: 0;
 }
 
-code,
-.counter {
+code {
 	font-family: var(--mono);
 	display: inline-flex;
 	border-radius: 4px;
-	color: var(--text-h);
-}
-
-code {
+	color: var(--text);
 	font-size: 15px;
 	line-height: 135%;
 	padding: 4px 8px;
-	background: var(--code-bg);
+	background: var(--bg);
+}
+
+button,
+a,
+*:hover {
+	transition: var(--transition);
+	&:disabled {
+		cursor: default;
+	}
 }
 
 .wrapper {
 	padding: 0 0px;
+}
+
+.container {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 40px;
+	padding: 0 16px;
+	@media (max-width: 680px) {
+		padding: 0 8px;
+	}
 }

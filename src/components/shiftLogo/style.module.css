@@ -13,9 +13,11 @@
 
 .inactive {
 	opacity: 0.5;
+	stroke: var(--segment-color);
 }
 
 .ring {
+	stroke: var(--accent);
 	stroke-width: 8;
 	opacity: 0.35;
 }

@@ -65,9 +65,9 @@ const WEDGE_D =
 const WEDGE_BASE_ANGLE = 135 // исходное положение сектора — четвёртый слот выходных
 
 const ACCENT: Record<ShiftType, string> = {
-	day: '#9bd7e5',
-	night: '#0d0085',
-	off: '#0EBA04',
+	day: '--shift-day',
+	night: '--shift-night',
+	off: '--shift-off',
 }
 
 export const ShiftLogo = ({ now }: { now: Date }) => {
@@ -87,7 +87,7 @@ export const ShiftLogo = ({ now }: { now: Date }) => {
 			aria-label='Логотип Трекер смен'
 			style={
 				{
-					'--accent': ACCENT[type],
+					'--accent': `var(${ACCENT[type]})`,
 					'--rot': `${rotation}deg`,
 				} as React.CSSProperties
 			}
@@ -97,7 +97,7 @@ export const ShiftLogo = ({ now }: { now: Date }) => {
 				cx='538.5'
 				cy='538.5'
 				r='534.5'
-				stroke={ACCENT[type]}
+				// stroke={ACCENT[type]}
 				className={s.ring}
 			/>
 
@@ -105,7 +105,12 @@ export const ShiftLogo = ({ now }: { now: Date }) => {
 				<path
 					key={i}
 					d={seg.d}
-					stroke={ACCENT[seg.shift]}
+					style={
+						{
+							'--segment-color': `var(${ACCENT[seg.shift]})`,
+						} as React.CSSProperties
+					}
+					// stroke={ACCENT[seg.shift]}
 					strokeWidth={60}
 					strokeLinecap='round'
 					className={s.inactive}

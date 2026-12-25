@@ -1,10 +1,9 @@
-import type { CSSProperties } from 'react'
 import {
 	formatRemaining,
 	getCurrentPeriod,
-	SHIFT_COLORS,
 	type ShiftType,
 } from '../../../schedule'
+import { formatUnit } from '../../../utils/formatUnits'
 import { ShiftLogo } from '../../shiftLogo/ShiftLogo'
 import s from './style.module.css'
 
@@ -23,6 +22,11 @@ export const Header = ({ now }: { now: Date }) => {
 		month: 'long',
 		weekday: 'long',
 	})
+	const shiftTitleClassName: Record<ShiftType, string> = {
+		day: '--shift-day',
+		night: '--shift-night',
+		off: '--shift-off',
+	}
 
 	return (
 		<header className={s.header}>
@@ -36,15 +40,32 @@ export const Header = ({ now }: { now: Date }) => {
 					<span className={s.greeting}>Привет, {`Евгений`}!</span>
 				</div>
 				<span className={s.date}>Сегодня: {todayDate}</span>
-				<div className={s.status}>
-					<span
-						className={s.titleShift}
-						style={
-							{ '--color-title-shift': SHIFT_COLORS[type] } as CSSProperties
-						}
-					>
-						{PERIOD_PREFIX[type]} осталось: {remaining}
-					</span>
+				<div
+					className={s.status}
+					style={
+						{
+							'--shift-color': `var(${shiftTitleClassName[type]})`,
+						} as React.CSSProperties
+					}
+				>
+					<span className={s.titleShift}>{PERIOD_PREFIX[type]} осталось:</span>
+					<div className={s.remains}>
+						{remaining.d ? (
+							<>
+								<span data-title={formatUnit('d', remaining.d)}>
+									{remaining.d}
+								</span>{' '}
+								:
+							</>
+						) : (
+							''
+						)}
+						<span data-title={formatUnit('h', remaining.h)}>{remaining.h}</span>{' '}
+						:
+						<span data-title={formatUnit('m', remaining.m)}>{remaining.m}</span>{' '}
+						:
+						<span data-title={formatUnit('s', remaining.s)}>{remaining.s}</span>
+					</div>
 				</div>
 			</div>
 		</header>

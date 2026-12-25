@@ -1,7 +1,8 @@
 .header {
 	--p-header: 20px;
 	--p-titleHeader: 40px;
-	background-color: var(--accent-bg);
+	background-color: var(--accent-dim);
+	border: 2px solid var(--border);
 	border-radius: 0px 0px 10px 10px;
 	padding: var(--p-header);
 	display: flex;
@@ -44,7 +45,37 @@
 	border: 2px solid var(--accent-border);
 	border-radius: 100%;
 }
+.status {
+	--shift-color: #333;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
 .titleShift {
-	--color-title-shift: #333;
-	color: var(--color-title-shift);
+	color: var(--shift-color);
+	text-shadow: 0px 0px 7px var(--shift-color);
+}
+.remains {
+	color: var(--shift-color);
+	font-weight: bold;
+	margin-bottom: 20px;
+}
+.remains > span:not(:empty) {
+	color: var(--shift-color);
+	box-shadow: inset 0px 0px 5px var(--shift-color);
+	font-weight: bold;
+	border: 1px solid var(--shift-color);
+	border-radius: 4px;
+	margin-left: 4px;
+	text-align: center;
+	padding: 4px 10px;
+	position: relative;
+	&::before {
+		content: attr(data-title);
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		transform: translate(-50%, 100%);
+		font-size: 0.7em;
+	}
 }

@@ -5,9 +5,9 @@ import {
 	SHIFT_LABEL,
 	type ShiftType,
 } from '../../schedule'
-import s from './style.module.css'
+import { Card } from '../card/Card'
 
-const numberDays: number = 50
+const numberDays: number = 10
 
 function formatDate(date: Date): string {
 	return date.toLocaleDateString('ru-RU')
@@ -35,17 +35,14 @@ export const ShiftNearest = ({ today }: { today: Date }) => {
 		return arr
 	}, [today])
 	return (
-		<article className={`shiftCard ${s.shiftNearest}`}>
-			<h2 className='cardTitle'>Ближайшие смены ({numberDays} дней)</h2>
-			<div className='cardContent'>
-				<ul>
-					{next14Days.map(item => (
-						<li key={item.date.getTime()}>
-							<b>{formatDate(item.date)}</b> - <span>{item.label}</span>
-						</li>
-					))}
-				</ul>
-			</div>
-		</article>
+		<Card title={`Ближайшие смены (${numberDays} дней)`}>
+			<ul>
+				{next14Days.map(item => (
+					<li key={item.date.getTime()}>
+						<b>{formatDate(item.date)}</b> - <span>{item.label}</span>
+					</li>
+				))}
+			</ul>
+		</Card>
 	)
 }

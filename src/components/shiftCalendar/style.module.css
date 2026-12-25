@@ -2,7 +2,8 @@
 .card {
 	padding: 16px;
 	border-radius: 16px;
-	background: var(--card-bg, #fff);
+	background: var(--surface, #fff);
+	border: 2px solid var(--border);
 }
 
 .header {
@@ -14,11 +15,19 @@
 
 .navBtn {
 	border: none;
+	border-radius: 8px;
 	background: none;
 	font-size: 24px;
 	cursor: pointer;
 	padding: 4px 10px;
 	color: inherit;
+	&:hover {
+		background-color: var(--surface-hover);
+	}
+	&:disabled {
+		background: none;
+		color: var(--text-muted);
+	}
 }
 
 .month {
@@ -37,6 +46,8 @@
 	font-size: 12px;
 	opacity: 0.6;
 	padding-bottom: 4px;
+	border: 1px solid #333;
+	border-radius: 8px;
 }
 
 .cell {
@@ -44,7 +55,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	border-radius: 10px;
+	border-radius: 8px;
 	font-size: 14px;
 }
 
@@ -53,13 +64,16 @@
 }
 
 .cellDay {
-	background: rgba(255, 215, 0, 0.25);
+	background: var(--cell-day-bg);
+	color: var(--cell-day-text);
 }
 .cellNight {
-	background: rgba(70, 130, 180, 0.25);
+	background: var(--cell-night-bg);
+	color: var(--cell-night-text);
 }
 .cellOff {
-	background: rgba(14, 186, 4, 0.18);
+	background: var(--cell-off-bg);
+	color: var(--cell-off-text);
 }
 
 .muted {
@@ -67,9 +81,13 @@
 }
 
 .today {
-	outline: 2px solid currentColor;
+	outline: 1px solid currentColor;
 	outline-offset: -2px;
 	font-weight: 700;
+	box-shadow:
+		inset 0px 0px 15px currentColor,
+		0px 0px 5px currentColor;
+	text-shadow: 0px 0px 10px currentColor;
 }
 
 .legend {
@@ -88,11 +106,17 @@
 }
 
 .dotDay {
-	background: #ffd700;
+	background: var(--cell-day-bg);
+	box-shadow: 0px 0px 5px var(--cell-day-text);
+	border: 1px solid var(--cell-day-bg);
 }
 .dotNight {
-	background: #4682b4;
+	background: var(--cell-night-bg);
+	box-shadow: 0px 0px 5px var(--cell-night-text);
+	border: 1px solid var(--cell-night-bg);
 }
 .dotOff {
-	background: #0eba04;
+	background: var(--cell-off-bg);
+	box-shadow: 0px 0px 5px var(--cell-off-text);
+	border: 1px solid var(--cell-off-bg);
 }
