@@ -1,8 +1,9 @@
-import { useMemo } from 'react'
+import { memo, useMemo } from 'react'
 import { getMonthlyStats } from '../../schedule'
 import { Card } from '../card/Card'
 import s from './style.module.css'
-export const ShiftStatistics = ({ today }: { today: Date }) => {
+
+export const ShiftStatistics = memo(({ today }: { today: Date }) => {
 	const { dayCount, nightCount, offCount } = useMemo(
 		() => getMonthlyStats(today),
 		[today],
@@ -31,4 +32,4 @@ export const ShiftStatistics = ({ today }: { today: Date }) => {
 			</div>
 		</Card>
 	)
-}
+})

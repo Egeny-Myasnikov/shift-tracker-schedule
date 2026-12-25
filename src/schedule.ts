@@ -11,12 +11,6 @@ export const SHIFT_LABEL: Record<ShiftType, string> = {
 	off: 'Выходной',
 }
 
-export const SHIFT_COLORS: Record<ShiftType, string> = {
-	day: '#FFD700',
-	night: '#4682B4',
-	off: '#2E8B57',
-}
-
 // Календарная семантика: ячейки, статистика
 export function getShiftForDate(date: Date): CyclePosition {
 	const day = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
@@ -114,8 +108,6 @@ export function formatRemaining(ms: number): {
 	const h = Math.floor((total % 86_400) / 3600)
 	const m = Math.floor((total % 3600) / 60)
 	const s = total % 60
-	// if (d > 0) return `${d} д ${h} ч ${m} мин`
 	if (d > 0) return { d, h, m, s }
-	// return `${h} ч ${m} мин ${s} сек`
 	return { h, m, s }
 }

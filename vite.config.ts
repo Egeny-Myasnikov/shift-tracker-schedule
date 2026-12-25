@@ -20,8 +20,8 @@ export default defineConfig({
 				start_url: '/shift-tracker-schedule/',
 				scope: '/shift-tracker-schedule/',
 				display: 'standalone',
-				background_color: '#16171d',
-				theme_color: '#16171d',
+				background_color: '#0f1117',
+				theme_color: '#0f1117',
 				icons: [
 					{
 						src: 'icon-192.png',

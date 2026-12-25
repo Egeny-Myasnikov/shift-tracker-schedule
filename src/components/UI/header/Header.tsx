@@ -1,6 +1,7 @@
 import {
 	formatRemaining,
 	getCurrentPeriod,
+	getCyclePosition,
 	type ShiftType,
 } from '../../../schedule'
 import { formatUnit } from '../../../utils/formatUnits'
@@ -27,11 +28,12 @@ export const Header = ({ now }: { now: Date }) => {
 		night: '--shift-night',
 		off: '--shift-off',
 	}
+	const cyclePos = getCyclePosition(now)
 
 	return (
 		<header className={s.header}>
 			<div className={s.lGroup}>
-				<ShiftLogo now={now} />
+				<ShiftLogo type={cyclePos.type} indexInType={cyclePos.indexInType} />
 				<h1 className={s.titleHeader}>Трекер смен</h1>
 			</div>
 			<div className={s.rGroup}>

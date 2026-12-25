@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react'
+import { memo, useMemo, useState } from 'react'
 import { getShiftForDate, type ShiftType } from '../../schedule'
-import s from './style.module.css'
 import { getMonthMatrix } from '../../utils/calendar'
+import s from './style.module.css'
 
 const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
 
@@ -31,12 +31,22 @@ const sameDay = (a: Date, b: Date) =>
 	a.getMonth() === b.getMonth() &&
 	a.getDate() === b.getDate()
 
-export const ShiftCalendar = ({ now }: { now: Date }) => {
+export const ShiftCalendar = memo(({ today }: { today: Date }) => {
 	const [view, setView] = useState(() => ({
-		y: now.getFullYear(),
-		m: now.getMonth(),
+		y: today.getFullYear(),
+		m: today.getMonth(),
 	}))
-	const weeks = useMemo(() => getMonthMatrix(view.y, view.m), [view])
+
+	const cells = useMemo(
+		() =>
+			getMonthMatrix(view.y, view.m)
+				.flat()
+				.map(cell => {
+					if (!cell) return null
+					return { ...cell, type: getShiftForDate(cell.date).type }
+				}),
+		[view],
+	)
 
 	const shift = (delta: number) =>
 		setView(v => {
@@ -73,24 +83,23 @@ export const ShiftCalendar = ({ now }: { now: Date }) => {
 					</div>
 				))}
 
-				{weeks.flat().map((cell, i) => {
-					if (!cell) return <div key={i} className={s.cellEmpty} />
-					const { type } = getShiftForDate(cell.date)
-					const isToday = sameDay(cell.date, now)
-					return (
+				{cells.map((cell, i) =>
+					!cell ? (
+						<div key={i} className={s.cellEmpty} />
+					) : (
 						<div
 							key={i}
 							className={[
 								s.cell,
-								CELL_CLASS[type],
-								isToday ? s.today : '',
+								CELL_CLASS[cell.type],
+								sameDay(cell.date, today) ? s.today : '',
 								cell.inMonth ? '' : s.muted,
 							].join(' ')}
 						>
 							{cell.date.getDate()}
 						</div>
-					)
-				})}
+					),
+				)}
 			</div>
 
 			<footer className={s.legend}>
@@ -106,4 +115,4 @@ export const ShiftCalendar = ({ now }: { now: Date }) => {
 			</footer>
 		</section>
 	)
-}
+})

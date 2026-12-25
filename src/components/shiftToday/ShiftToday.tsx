@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { getShift, SHIFT_LABEL, type ShiftType } from '../../schedule'
 import s from './style.module.css'
 
@@ -7,7 +8,7 @@ const SHIFT_CLASS: Record<ShiftType, string> = {
 	off: s.shiftOff,
 }
 
-export const ShiftToday = ({ today }: { today: Date }) => {
+export const ShiftToday = memo(({ today }: { today: Date }) => {
 	const shift = getShift(today)
 	return (
 		<article className={`shiftCard ${s.shiftToday} ${SHIFT_CLASS[shift]}`}>
@@ -17,4 +18,4 @@ export const ShiftToday = ({ today }: { today: Date }) => {
 			</div>
 		</article>
 	)
-}
+})
